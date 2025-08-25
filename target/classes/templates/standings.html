@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standings — Football Archive</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/matches">Matches</a>
+    <a href="/standings">Standings</a>
+    <a href="/players">Top Scorers</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<div class="container">
+  <div class="h1">Standings by Season</div>
+  <div class="card">
+    <form method="get" action="/standings">
+      <label>Season: </label>
+      <select name="season" onchange="this.form.submit()">
+        <option th:each="s : ${seasons}" th:value="${s}" th:text="${s}" th:selected="${s == selectedSeason}"></option>
+      </select>
+      <noscript><button type="submit">View</button></noscript>
+    </form>
+  </div>
+
+  <div class="card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th><th>Team</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="t,iter : ${table}">
+          <td th:text="${iter.index + 1}">1</td>
+          <td th:text="${t.name}">Team</td>
+          <td th:text="${t.wins}">0</td>
+          <td th:text="${t.draws}">0</td>
+          <td th:text="${t.losses}">0</td>
+          <td th:text="${t.goalsFor}">0</td>
+          <td th:text="${t.goalsAgainst}">0</td>
+          <td th:text="${t.goalDifference}">0</td>
+          <td th:text="${t.points}">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer>© <span th:text="${#dates.year(#dates.createNow())}">2025</span> Football Archive & Stats</footer>
+</body>
+</html>

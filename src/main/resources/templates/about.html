@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Football Archive</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/matches">Matches</a>
+    <a href="/standings">Standings</a>
+    <a href="/players">Top Scorers</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<div class="container">
+  <div class="h1">About</div>
+  <div class="card">
+    <p>This is a demo Football Archive & Statistics website built with Java (Spring Boot) and Thymeleaf.</p>
+    <p>It provides league standings, top scorers, and recent matches by season.</p>
+    <p>Data is powered by API-FOOTBALL and TheSportsDB free football APIs.</p>
+  </div>
+</div>
+<footer>© <span th:text="${#dates.year(#dates.createNow())}">2025</span> Football Archive & Stats</footer>
+</body>
+</html>

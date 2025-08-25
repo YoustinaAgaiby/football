@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Scorers — Football Archive</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/matches">Matches</a>
+        <a href="/standings">Standings</a>
+        <a href="/players">Top Scorers</a>
+        <a href="/about">About</a>
+    </nav>
+</header>
+<div class="container">
+    <div class="h1">Top Scorers</div>
+    <div class="card">
+    <!-- Dropdown لاختيار الموسم -->
+    <form method="get" action="/players" class="season-form" >
+        <label for="season">Select Season:</label>
+        <select name="season" id="season" onchange="this.form.submit()">
+            <option th:each="s : ${seasons}"
+                    th:value="${s}"
+                    th:text="${s}"
+                    th:selected="${s} == ${selectedSeason}">
+            </option>
+        </select>
+    </form>
+    </div>
+
+    <!-- عرض قائمة الهدافين -->
+    <div class="grid" th:if="${players}">
+        <div class="card" th:each="p : ${players}">
+            <h3 th:text="${p.name}">Player Name</h3>
+            <p><b th:text="${p.goals}">0</b> goals — <span th:text="${p.team}">Team Name</span></p>
+        </div>
+    </div>
+</div>
+<footer>© <span th:text="${#dates.year(#dates.createNow())}">2025</span> Football Archive & Stats</footer>
+</body>
+</html>

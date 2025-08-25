@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matches — Football Archive</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/matches">Matches</a>
+    <a href="/standings">Standings</a>
+    <a href="/players">Top Scorers</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<div class="container">
+  <div class="h1">All Archived Matches</div>
+  <div class="card">
+    <table class="table">
+      <thead>
+        <tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>Season</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="m : ${matches}">
+          <td th:text="${m.date}">2024-01-01</td>
+          <td th:text="${m.homeTeam.name}">Team A</td>
+          <td><span th:text="${m.homeGoals}">1</span> : <span th:text="${m.awayGoals}">1</span></td>
+          <td th:text="${m.awayTeam.name}">Team B</td>
+          <td th:text="${m.season}">2023/24</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<footer>© <span th:text="${#dates.year(#dates.createNow())}">2025</span> Football Archive & Stats</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Football Archive & Stats</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/matches">Matches</a>
+    <a href="/standings">Standings</a>
+    <a href="/players">Top Scorers</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+<div class="container">
+  <div class="h1">Football Archive & Stats</div>
+  <div class="grid">
+    <div class="card">
+      <div class="h2">Top Scorer</div>
+      <div th:if="${topScorer != null}">
+
+        <h3 th:text="${topScorer.name}">Player Name</h3>
+        <p><b th:text="${topScorer.goals}">0</b> goals</p>
+      </div>
+      <div th:if="${topScorer == null}">No data</div>
+    </div>
+
+    <div class="card">
+      <div class="h2">Best Team (Overall)</div>
+      <div th:if="${bestOverall != null}">
+        <h3 th:text="${bestOverall.name}">Team Name</h3>
+        <p><b th:text="${bestOverall.points}">0</b> pts — GD <b th:text="${bestOverall.goalDifference}">0</b></p>
+      </div>
+      <div th:if="${bestOverall == null}">No data</div>
+    </div>
+
+    <div class="card">
+      <div class="h2">Recent Matches</div>
+      <ul>
+        <li th:each="m : ${recentMatches}" th:text="${m.resultLine}">2024-01-01 — Team A 1 : 1 Team B</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="h2">Seasons</div>
+    <div th:each="s : ${seasons}" class="badge" th:text="${s}">2023/24</div>
+  </div>
+</div>
+<footer>© <span th:text="${#dates.year(#dates.createNow())}">2025</span> Football Archive & Stats</footer>
+</body>
+</html>
